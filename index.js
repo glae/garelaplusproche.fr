@@ -83,7 +83,9 @@ function search(userLat, userLong, positionLabel = 'Votre position') {
     mapContainerElement.innerHTML = "<div id='mapid'></div>";
     mapContainerElement.className += "map-container-element";
     map = L.map('mapid').setView([userLat, userLong], 11);
-    L.tileLayer('http://{s}.tile.osm.org/{z}/{x}/{y}.png').addTo(map);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
     const foundStations = findNearestStations(stations, userLat, userLong);
     var trainIcon = new L.Icon({
         iconUrl: './img/tchou.png',
@@ -116,7 +118,7 @@ function search(userLat, userLong, positionLabel = 'Votre position') {
     }
     stationsHtml = document.getElementById('stations');
     stationsHtml.innerHTML = '' +
-        '<h2>Voici les gares trouvées :</h2><ul>' +
+        '<h2><a href="/">🏠</a> Voici les gares trouvées :</h2><ul>' +
         showedStations.map(gare => '<li>' + stationName(gare) + '</li>').join('') +
         others + '</ul>';
     document.getElementById("share-link").style.visibility = 'visible';

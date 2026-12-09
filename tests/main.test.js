@@ -6,6 +6,13 @@ test('we should have 3002 stations', t => {
   t.is(stations.length, 3002);
 });
 
+test('the map should attribute OpenStreetMap', t => {
+  const index = fs.readFileSync('index.js').toString();
+  t.true(index.includes('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'));
+  t.true(index.includes('https://www.openstreetmap.org/copyright'));
+  t.true(index.includes('OpenStreetMap'));
+});
+
 test('Anetz should have nearest stations', t => {
   const foundStations = findNearestStations(stations, 47.383333, -1.100000);
 	t.is(Object.keys(foundStations[0])[0], "Mauves-sur-Loire");
