@@ -1,6 +1,6 @@
 # Gare la plus proche
 
-![Maintenance mode](https://img.shields.io/badge/status-maintenance%20mode-yellow)
+![Maintenance mode](https://img.shields.io/badge/status-maintenance%20mode-orange?style=flat-square)
 
 Find the nearest train station from the train network in France (SNCF).
 
@@ -26,9 +26,9 @@ npm test
 
 ## Contributing 
 
-The project is in maintenance mode, I cannot maintain it anymore : 
-- for a bug : feel free to create an [issue](https://github.com/glae/garelaplusproche.fr/issues)
-- enhancement : please fork this repo.
+The project is in maintenance mode (see badge above), I cannot full maintain it anymore : 
+- ✔ for a bug : feel free to create an [issue](https://github.com/glae/garelaplusproche.fr/issues)
+- ✋ enhancement : please fork this repo.
 
 ## Data sources
 
