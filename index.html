@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8">
-  <title>Gare la plus proche</title>
+  <title data-i18n="pageTitle">Gare la plus proche</title>
   <meta name="keywords" content="gare, proche, train, proximité, plus" />
   <meta name="viewport" content="width=device-width, user-scalable=no">
   <link rel="icon" type="image/png" href="./img/tchou.png" />
@@ -18,26 +18,26 @@
 
 <body>
   <header id="header">
-    <a href="/"><h1>Trouvez la <span class="highlight">gare</span><br />la plus <span class="highlight">proche</span></h1></a>
+    <a href="/"><h1><span data-i18n="headingFirst">Trouvez la gare</span><br /><span data-i18n="headingSecond">la plus proche</span></h1></a>
   </header>
   <section class="station-search-container">
     <br>
     <div id="stations"></div>
-    <div id="share-link" style="visibility: hidden;"><button onclick="copyLink()">📋🔗 Copier/partager ce résultat</button><div id="copied"></div></div>
+    <div id="share-link" style="visibility: hidden;"><button onclick="copyLink()" data-i18n="share">📋🔗 Copier/partager ce résultat</button><div id="copied"></div></div>
     <div id="mapcontainer">
       <div id="mapid"></div>
     </div>
     <div id="trainLoader-buttonSearch-container">
       <div id="station-search-container-by-city">
         <div id="error-city"></div>
-        <p class="detail mobile">Activez votre géolocalisation et cliquez sur ce bouton : </p>
-        <p class="detail desktop">Pour trouver la gare la plus proche, cliquez sur ce bouton : </p>
+        <p class="detail mobile" data-i18n="geolocationMobile">Activez votre géolocalisation et cliquez sur ce bouton :</p>
+        <p class="detail desktop" data-i18n="geolocationDesktop">Pour trouver la gare la plus proche, cliquez sur ce bouton :</p>
 
         <div id="search-btn-container" class="search-btn-container" onclick="searchByGeolocation()">
           <button id="search-button"><img src="./img/search.svg" alt=""></button>
         </div>
         <br>
-        <p class="detail"><b>ou</b> saisissez et sélectionnez votre commune :</p>
+        <p class="detail"><b data-i18n="or">ou</b> <span data-i18n="cityPrompt">saisissez et sélectionnez votre commune :</span></p>
         <input id="station-search-container-by-city-input" list="filtered-cities" placeholder="Commune de France" oninput="searchByCity()" />
         <datalist id="filtered-cities"></datalist>
       </div>
@@ -47,10 +47,10 @@
   <footer>
     <br><br>
     <span>
-      Ce site n'est ni affilié à la SNCF ni à trainline |
+      <span data-i18n="disclaimer">Ce site n'est ni affilié à la SNCF ni à trainline |</span>
     </span>
     <a href="https://github.com/glae/lagarelaplusproche.fr">
-      Code source sur GitHub
+      <span data-i18n="sourceCode">Code source sur GitHub</span>
     </a>
   </footer>
   <script src="main.js"></script>

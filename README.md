@@ -4,6 +4,8 @@ Find the nearest train station from the train network in France (SNCF).
 
 Available on: http://www.garelaplusproche.fr
 
+The interface uses French when your browser language is French, and English otherwise.
+
 Thanks to [laurencebeillaux](https://github.com/laurencebeillaux) who created all the website UI/UX.
 
 ## Run 
