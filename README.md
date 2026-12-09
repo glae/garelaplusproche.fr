@@ -12,7 +12,7 @@ Thanks to [laurencebeillaux](https://github.com/laurencebeillaux) who created al
 npm install 
 npm start
 ```
-Note : tested with Node 16.x. 
+Note : tested with Node 26.x. 
 
 ## Tests 
 

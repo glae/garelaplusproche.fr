@@ -1,5 +1,5 @@
-const {stations, findNearestStations, proposalsFrom} = require('../main.js');
-const fs = require('fs');
+import {stations, findNearestStations, proposalsFrom} from '../main.js';
+import fs from 'fs';
 import test from 'ava';
 
 test('we should have 3002 stations', t => {
