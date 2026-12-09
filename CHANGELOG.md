@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.3.0 - 2026-12-09
+- fixed #37, #29, #36
+- move project in "maintenance mode"
+
 ## v1.2.0 - 2023-10-06
 - #30 improve search by city
 - #5 text for mobile/desktop
