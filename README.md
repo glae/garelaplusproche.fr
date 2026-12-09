@@ -26,7 +26,9 @@ npm test
 
 ## Contributing 
 
-Feel free to create an [issue](https://github.com/glae/garelaplusproche.fr/issues) for bug or enhancement.
+The project is in maintenance mode, I cannot maintain it anymore : 
+- for a bug : feel free to create an [issue](https://github.com/glae/garelaplusproche.fr/issues)
+- enhancement : please fork this repo.
 
 ## Data sources
 
