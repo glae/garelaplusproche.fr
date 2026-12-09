@@ -13,6 +13,12 @@ test('the map should attribute OpenStreetMap', t => {
   t.true(index.includes('OpenStreetMap'));
 });
 
+test('Trainline links should point to its homepage', t => {
+  const index = fs.readFileSync('index.js').toString();
+  t.true(index.includes("href='https://www.trainline.com/'"));
+  t.false(index.includes('trainline.fr/search/'));
+});
+
 test('Anetz should have nearest stations', t => {
   const foundStations = findNearestStations(stations, 47.383333, -1.100000);
 	t.is(Object.keys(foundStations[0])[0], "Mauves-sur-Loire");

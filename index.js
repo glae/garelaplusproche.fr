@@ -148,7 +148,7 @@ function search(userLat, userLong, positionLabel = text.yourPosition) {
             icon: trainIcon
         }).addTo(map).bindPopup("<p style='font-size:150%'>" +
             "<a target='_blank' style='color: #D35400; text-decoration: none;' href='https://www.openstreetmap.org/?mlat=" + latitude(e) + "&mlon=" + longitude(e) + "'>" + stationName(e) + "</a>" +
-            "<br><a href='https://www.trainline.fr/search/" + encodeURI(stationName(e).replace(/'/g, "%27")) + "/' target='_blank' style='color: #D35400; font-weight: 700; text-decoration: none;'>" + text.trainline + "</a>" +
+            "<br><a href='https://www.trainline.com/' target='_blank' style='color: #D35400; font-weight: 700; text-decoration: none;'>" + text.trainline + "</a>" +
             "<br>" +
             "</p>"
         );

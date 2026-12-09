@@ -36,7 +36,7 @@ There are two inputs:
 Two outputs: 
 
 - map: http://leafletjs.com/ (and [OpenStreetMap](http://openstreetmap.org))
-- to buy tickets: http://trainline.fr ("URL-friendly" alternative to https://www.sncf-connect.com/) 
+- to buy tickets: https://www.trainline.com/ (an alternative to https://www.sncf-connect.com/)
 
 ## Motivations
 
