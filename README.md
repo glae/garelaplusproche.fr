@@ -1,5 +1,7 @@
 # Gare la plus proche
 
+![Maintenance mode](https://img.shields.io/badge/status-maintenance%20mode-yellow)
+
 Find the nearest train station from the train network in France (SNCF).
 
 Available on: http://www.garelaplusproche.fr
