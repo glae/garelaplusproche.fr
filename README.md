@@ -35,6 +35,7 @@ The project is in maintenance mode (see badge above), I cannot full maintain it 
 There are two inputs: 
 
 - train stations list: https://ressources.data.sncf.com/explore/dataset/referentiel-gares-voyageurs/ (minimized in [source code](https://github.com/glae/garelaplusproche.fr/blob/master/main.js#L1) with some [`jq` commands](https://github.com/glae/lagarelaplusproche.fr/blob/master/some_useful_commands_to_minimize_stations_file.sh))
+  - the ["map" version](https://data.sncf.com/explore/dataset/gares-de-voyageurs/map/?disjunctive.segment_drg&location=6,47.19718,2.69165&basemap=jawg.transports) can look like the website itself
 - addresses/cities search API: https://adresse.data.gouv.fr/api
 
 Two outputs: 
