@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- #38 improve mobile commune search and selection
+- add an ISO 8601 last-updated timestamp to the footer
+
 ## v1.3.0 - 2026-12-09
 - fixed #37, #29, #36
 - move project in "maintenance mode"

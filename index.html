@@ -38,8 +38,12 @@
         </div>
         <br>
         <p class="detail"><b data-i18n="or">ou</b> <span data-i18n="cityPrompt">saisissez et sélectionnez votre commune :</span></p>
-        <input id="station-search-container-by-city-input" list="filtered-cities" placeholder="Commune de France" oninput="searchByCity()" />
-        <datalist id="filtered-cities"></datalist>
+        <div id="city-autocomplete">
+          <input id="station-search-container-by-city-input" type="text" placeholder="Commune de France"
+            autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false"
+            aria-controls="filtered-cities" />
+          <ul id="filtered-cities" role="listbox" hidden></ul>
+        </div>
       </div>
       <span id="train-station"></span>
     </div>
@@ -52,6 +56,12 @@
     <a href="https://github.com/glae/lagarelaplusproche.fr">
       <span data-i18n="sourceCode">Code source sur GitHub</span>
     </a>
+    <span>
+      <span data-i18n="lastUpdated">Dernière mise à jour :</span>
+      |
+      <time datetime="2026-12-17T19:58:19+01:00">2026-12-17T19:58:19+01:00</time>
+      <br>
+    </span>
   </footer>
   <script src="main.js"></script>
   <script src="index.js"></script>

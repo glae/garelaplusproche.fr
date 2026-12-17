@@ -12,6 +12,7 @@ var translations = {
         or: 'ou',
         cityPrompt: 'saisissez et sélectionnez votre commune :',
         cityPlaceholder: 'Commune de France',
+        lastUpdated: 'Dernière mise à jour :',
         disclaimer: "Ce site n'est ni affilié à la SNCF ni à trainline |",
         sourceCode: 'Code source sur GitHub',
         copied: 'Lien copié dans le presse-papier !',
@@ -31,6 +32,7 @@ var translations = {
         or: 'or',
         cityPrompt: 'enter and select your town:',
         cityPlaceholder: 'Town in France',
+        lastUpdated: 'Last updated:',
         disclaimer: 'This website is not affiliated with SNCF or Trainline |',
         sourceCode: 'Source code on GitHub',
         copied: 'Link copied to clipboard!',
@@ -58,20 +60,94 @@ function copyLink() {
 
 function initSearchByCityInput() {
     const input = document.getElementById("station-search-container-by-city-input");
-    input.addEventListener("input", function (e) {
-        function onAPIResultComplete(proposals) {
-            const cities = document.getElementById('filtered-cities');
-            cities.innerHTML = "";
-            lastProposedCities = proposals;
-            proposals.forEach(
-                function (city) {
-                    var option = document.createElement('option');
-                    option.value = city.label;
-                    cities.appendChild(option);
-                });
-        }
+    const suggestions = document.getElementById('filtered-cities');
+    let activeOptionIndex = -1;
+    let latestRequestId = 0;
+
+    function renderSuggestions(proposals) {
+        suggestions.innerHTML = '';
+        lastProposedCities = proposals;
+        activeOptionIndex = -1;
+        input.removeAttribute('aria-activedescendant');
+        input.setAttribute('aria-expanded', String(proposals.length > 0));
+        suggestions.hidden = proposals.length === 0;
+
+        proposals.forEach(function (city, index) {
+            const option = document.createElement('li');
+            option.id = 'city-suggestion-' + index;
+            option.dataset.index = index;
+            option.setAttribute('role', 'option');
+            option.setAttribute('aria-selected', 'false');
+            option.textContent = city.label;
+            suggestions.appendChild(option);
+        });
+    }
+
+    function setActiveOption(index) {
+        activeOptionIndex = index;
+        suggestions.querySelectorAll('[role="option"]').forEach(function (option, optionIndex) {
+            const isActive = optionIndex === activeOptionIndex;
+            option.classList.toggle('is-active', isActive);
+            option.setAttribute('aria-selected', String(isActive));
+        });
+        input.setAttribute('aria-activedescendant', 'city-suggestion-' + activeOptionIndex);
+    }
+
+    function selectCity(city) {
+        if (!city) return;
+        input.value = city.label;
+        renderSuggestions([]);
+        hideSearchFields();
+        search(city.lat, city.lon, city.label);
+    }
+
+    input.addEventListener('input', function () {
         document.getElementById("error-city").innerHTML = '';
-        createProposals(input.value, onAPIResultComplete);
+        const query = input.value.trim();
+        const requestId = ++latestRequestId;
+        renderSuggestions([]);
+        if (!query) return;
+
+        createProposals(query, function (proposals) {
+            if (requestId !== latestRequestId || input.value.trim() !== query) return;
+            renderSuggestions(proposals);
+        });
+    });
+
+    input.addEventListener('keydown', function (event) {
+        if (!lastProposedCities.length) {
+            if (event.key === 'Escape') renderSuggestions([]);
+            return;
+        }
+
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            event.preventDefault();
+            const direction = event.key === 'ArrowDown' ? 1 : -1;
+            const nextIndex = activeOptionIndex < 0
+                ? (direction > 0 ? 0 : lastProposedCities.length - 1)
+                : (activeOptionIndex + direction + lastProposedCities.length) % lastProposedCities.length;
+            setActiveOption(nextIndex);
+        } else if (event.key === 'Enter' && activeOptionIndex >= 0) {
+            event.preventDefault();
+            selectCity(lastProposedCities[activeOptionIndex]);
+        } else if (event.key === 'Escape') {
+            renderSuggestions([]);
+        }
+    });
+
+    suggestions.addEventListener('mousedown', function (event) {
+        event.preventDefault();
+    });
+
+    suggestions.addEventListener('click', function (event) {
+        const option = event.target.closest('[role="option"]');
+        if (option) selectCity(lastProposedCities[Number(option.dataset.index)]);
+    });
+
+    input.addEventListener('blur', function () {
+        setTimeout(function () {
+            renderSuggestions([]);
+        }, 150);
     });
 }
 
@@ -104,18 +180,6 @@ function searchByGeolocation() {
         search(userLat, userLong);
     };
     navigator.geolocation.getCurrentPosition(geoSuccess);
-}
-
-function searchByCity() {
-    console.log("searchByCity")
-    const cityInput = document.getElementById("station-search-container-by-city-input").value;
-    console.log(cityInput);
-    const selectedCity = lastProposedCities.filter(u => u.label == cityInput.trim())[0];
-    console.log(selectedCity);
-    if (selectedCity) {
-        hideSearchFields();
-        search(selectedCity.lat, selectedCity.lon, selectedCity.label);
-    }
 }
 
 function searchByCoords(userLat, userLong) {

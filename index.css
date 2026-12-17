@@ -214,7 +214,14 @@ h1 {
   justify-content: center;
   flex-wrap: wrap;
   width: 100%;
-  margin:1em;
+  margin: 1rem 0;
+  padding: 0 1rem;
+}
+
+#city-autocomplete {
+  position: relative;
+  width: 100%;
+  max-width: 24rem;
 }
 
 #station-search-container-by-city-input {
@@ -223,8 +230,8 @@ h1 {
   padding: 5px;
   font-size: 1.5rem;
   line-height: 3rem;
-  width: 25%;
-  min-width: 250px;
+  width: 100%;
+  min-width: 0;
   height: 3rem;
   background-color: transparent;
   outline: none;
@@ -233,6 +240,41 @@ h1 {
   -o-box-shadow: inset 0px 0px 5px 1px var(--primaryOpacity);
   box-shadow: inset 0px 0px 5px 1px var(--primaryOpacity);
   filter: progid:DXImageTransform.Microsoft.Shadow(color=var(--primaryOpacity), Direction=NaN, Strength=50);
+}
+
+#filtered-cities {
+  display: none;
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  max-height: 30vh;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0.25rem;
+  list-style: none;
+  color: var(--primary);
+  background: #FFF;
+  border: 1px solid var(--primary);
+  border-radius: 5px;
+  box-shadow: 0 2px 8px var(--primaryOpacity);
+}
+
+#filtered-cities:not([hidden]) {
+  display: block;
+}
+
+#filtered-cities li {
+  min-height: 44px;
+  padding: 0.65rem 0.75rem;
+  cursor: pointer;
+}
+
+#filtered-cities li:hover,
+#filtered-cities li.is-active {
+  color: #FFF;
+  background: var(--primary);
 }
 
 #station-search-container-by-city-input::placeholder {
@@ -359,8 +401,7 @@ footer a {
   }
 
   #station-search-container-by-city-input {
-    min-width: 300px;
-    margin-top: 1rem;
+    font-size: 1.25rem;
   }
 
   .leaflet-container {
