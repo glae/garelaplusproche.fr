@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v1.3.1 - 2026-12-17
 - #38 improve mobile commune search and selection
 - add an ISO 8601 last-updated timestamp to the footer
 
