@@ -200,11 +200,11 @@ function search(userLat, userLong, positionLabel = text.yourPosition) {
     }).addTo(map);
     const foundStations = findNearestStations(stations, userLat, userLong);
     var trainIcon = new L.Icon({
-        iconUrl: './img/tchou.png',
+        iconUrl: './tchou.png',
         iconSize: [40, 40]
     });
     var homeIcon = new L.Icon({
-        iconUrl: './img/yourPosition.png',
+        iconUrl: './yourPosition.png',
         iconSize: [40, 51]
     });
     foundStations.forEach(function (e) {
