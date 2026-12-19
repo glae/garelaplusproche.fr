@@ -28,10 +28,16 @@ npm test
 
 In project requests, these shortcuts mean:
 
-- **"pousse"**: stage the relevant changes with `git add`, then push the commit(s) to the current branch. Git requires changes to be committed before they can be pushed.
-- **"déploie"**: deploy the top-level `.html`, `.js`, `.css`, `.svg`, and `.png` files to the SFTP web root using the local `.ftp-deploy.conf`. Update the footer `<time>` in `index.html` to the current local ISO 8601 date and time, including the UTC offset, before deploying; keep its `datetime` attribute and visible text identical. Preserve the remote `oiseaux-jardins` directory.
+- **"pousse"**: stage only the relevant changes with `git add`, commit them, then push the commit(s) to the current branch. Do not deploy unless also asked; preserve unrelated work and never stage deployment credentials.
+- **"déploie"**: run `python deploy.py` to update the footer `<time>` in `index.html` to the current local ISO 8601 date and time, including the UTC offset, then deploy the top-level `.html`, `.js`, `.css`, `.svg`, and `.png` files over SFTP using local `.ftp-deploy.conf` credentials. Preserve the remote `oiseaux-jardins` directory.
 
 Never commit or expose deployment credentials.
+
+Install the optional SFTP dependency with `python -m pip install -r requirements-deploy.txt`.
+Run `python deploy.py --test` to verify SFTP upload and read-back without changing the site,
+or `python deploy.py` to update the publication time and deploy the top-level site files.
+The deployment uses SFTP on port 22, verifies the server against the local SSH `known_hosts`,
+and uploads into the account-relative `www` directory without deleting remote files.
 
 ## Contributing 
 
