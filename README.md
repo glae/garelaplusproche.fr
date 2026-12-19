@@ -24,6 +24,15 @@ Note : tested with Node 26.x.
 npm test
 ```
 
+## Publishing
+
+In project requests, these shortcuts mean:
+
+- **"pousse"**: stage the relevant changes with `git add`, then push the commit(s) to the current branch. Git requires changes to be committed before they can be pushed.
+- **"déploie"**: deploy the top-level `.html`, `.js`, `.css`, `.svg`, and `.png` files to the SFTP web root using the local `.ftp-deploy.conf`. Update the footer `<time>` in `index.html` to the current local ISO 8601 date and time, including the UTC offset, before deploying; keep its `datetime` attribute and visible text identical. Preserve the remote `oiseaux-jardins` directory.
+
+Never commit or expose deployment credentials.
+
 ## Contributing 
 
 The project is in maintenance mode (see badge above), I cannot full maintain it anymore : 
