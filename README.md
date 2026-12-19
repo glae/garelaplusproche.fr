@@ -33,6 +33,10 @@ In project requests, these shortcuts mean:
 
 Never commit or expose deployment credentials.
 
+To configure SFTP, copy `.ftp-deploy.conf.template` to `.ftp-deploy.conf` and replace
+the example host, username, and password with your own. The real `.ftp-deploy.conf`
+is ignored by Git; keep credentials only in that local file.
+
 Install the optional SFTP dependency with `python -m pip install -r requirements-deploy.txt`.
 Run `python deploy.py --test` to verify SFTP upload and read-back without changing the site,
 or `python deploy.py` to update the publication time and deploy the top-level site files.

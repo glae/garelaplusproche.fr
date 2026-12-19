@@ -1,0 +1,3 @@
+url = "sftp://your-sftp-host.example.com"
+user = "YOUR_SFTP_USERNAME:YOUR_SFTP_PASSWORD"
+upload-files = "*.html, *.css, *.js, *.svg, *.png"
